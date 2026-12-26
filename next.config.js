@@ -3,6 +3,10 @@ const nextConfig = {
   generateBuildId: async () => {
     return `build-${Date.now()}`;
   },
+  experimental: {
+    cpus: 1,
+    workerThreads: false,
+  },
   eslint: {
     ignoreDuringBuilds: true,
   },

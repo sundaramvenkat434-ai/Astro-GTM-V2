@@ -8,7 +8,9 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
   if (host.includes('astrogtm.com')) {
-    return NextResponse.redirect(new URL('/astrorank', request.url), 308);
+    const response = NextResponse.redirect(new URL('/astrorank', request.url), 307);
+    response.headers.set('Cache-Control', 'no-store');
+    return response;
   }
   return NextResponse.next();
 }
